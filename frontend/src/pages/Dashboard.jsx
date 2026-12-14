@@ -112,6 +112,13 @@ function Dashboard() {
     navigate("/login");
   };
 
+  // Get readable meeting status
+  const getMeetingStatus = (status) => {
+    if (status === "live") return "Live";
+    if (status === "ended") return "Ended";
+    return "Created";
+  };
+
   return (
     <div className="dashboard-page">
       {/* Navbar */}
@@ -134,9 +141,7 @@ function Dashboard() {
         <div className="dashboard-welcome">
           <div>
             <p className="dashboard-label">YOUR WORKSPACE</p>
-
             <h1>Welcome, {user?.name || "User"}!</h1>
-
             <p>Manage your meetings and connect with your team.</p>
           </div>
 
@@ -155,7 +160,6 @@ function Dashboard() {
           </div>
 
           <h3>Create a New Meeting</h3>
-
           <p>Give your meeting a name and create a unique meeting room.</p>
 
           <form className="create-meeting-form" onSubmit={handleCreateMeeting}>
@@ -224,7 +228,6 @@ function Dashboard() {
           </div>
 
           <h3>Join an Existing Meeting</h3>
-
           <p>Enter the meeting code shared by your host.</p>
 
           <form className="create-meeting-form" onSubmit={handleJoinMeeting}>
@@ -292,6 +295,12 @@ function Dashboard() {
                   <div className="meeting-list-info">
                     <h3>{meeting.title}</h3>
 
+                    <span
+                      className={`meeting-status status-${meeting.status || "created"}`}
+                    >
+                      {getMeetingStatus(meeting.status)}
+                    </span>
+
                     <p>
                       <Clock size={14} />
                       {new Date(meeting.createdAt).toLocaleString()}
@@ -303,11 +312,12 @@ function Dashboard() {
                   <div className="meeting-card-actions">
                     <button
                       className="btn btn-primary meeting-join-button"
+                      disabled={meeting.status === "ended"}
                       onClick={() =>
                         handleJoinExistingMeeting(meeting.meetingCode)
                       }
                     >
-                      Join
+                      {meeting.status === "ended" ? "Ended" : "Join"}
                     </button>
 
                     <button

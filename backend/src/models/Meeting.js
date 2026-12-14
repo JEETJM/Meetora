@@ -34,11 +34,11 @@ const meetingSchema = new mongoose.Schema(
       default: "created",
     },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
-const Meeting = mongoose.model("Meeting", meetingSchema);
+const Meeting =
+  mongoose.models.Meeting ||
+  mongoose.model("Meeting", meetingSchema);
 
 module.exports = Meeting;

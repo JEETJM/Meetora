@@ -5,7 +5,7 @@ const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
 const meetingRoutes = require("./routes/meetingRoutes");
 const livekitRoutes = require("./routes/livekitRoutes");
-
+const hostRoutes = require("./routes/hostRoutes");
 const app = express();
 
 app.use(
@@ -17,7 +17,7 @@ app.use(
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+app.use("/api/host", hostRoutes);
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
