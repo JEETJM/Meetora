@@ -122,7 +122,7 @@ function Dashboard() {
   return (
     <div className="dashboard-page">
       {/* Navbar */}
-      <header className="dashboard-navbar">
+      {/* <header className="dashboard-navbar">
         <div className="brand">
           <span className="brand-icon">
             <Video size={23} />
@@ -134,7 +134,7 @@ function Dashboard() {
           <LogOut size={17} />
           Logout
         </button>
-      </header>
+      </header> */}
 
       <main className="dashboard-content">
         {/* Welcome Section */}

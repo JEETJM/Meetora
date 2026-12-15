@@ -5,7 +5,12 @@ import {
   MonitorUp,
   Users,
   Link as LinkIcon,
+  Mic,
+  Camera,
+  PhoneOff,
 } from "lucide-react";
+
+import { Link } from "react-router-dom";
 
 function Hero() {
   return (
@@ -27,11 +32,11 @@ function Hero() {
         </p>
 
         <div className="hero-actions">
-          <a href="#join" className="btn btn-primary">
+          <Link to="/dashboard" className="btn btn-primary">
             <Video size={19} />
             Start a meeting
             <ArrowRight size={17} />
-          </a>
+          </Link>
 
           <a href="#features" className="btn btn-outline">
             Explore features
@@ -40,13 +45,18 @@ function Hero() {
 
         <div className="hero-trust">
           <div>
-            <ShieldCheck size={17} /> Secure meetings
+            <ShieldCheck size={17} />
+            Secure meetings
           </div>
+
           <div>
-            <MonitorUp size={17} /> Screen sharing
+            <MonitorUp size={17} />
+            Screen sharing
           </div>
+
           <div>
-            <Users size={17} /> Team collaboration
+            <Users size={17} />
+            Team collaboration
           </div>
         </div>
       </div>
@@ -61,7 +71,9 @@ function Hero() {
               <span></span>
               <span></span>
             </div>
+
             <span>Meetora Meeting</span>
+
             <span className="live-label">LIVE</span>
           </div>
 
@@ -88,10 +100,21 @@ function Hero() {
           </div>
 
           <div className="meeting-toolbar">
-            <span className="toolbar-icon">●</span>
-            <span className="toolbar-icon">▰</span>
-            <span className="toolbar-icon">▣</span>
-            <span className="toolbar-icon toolbar-end">↗</span>
+            <span className="toolbar-icon">
+              <Mic size={16} />
+            </span>
+
+            <span className="toolbar-icon">
+              <Camera size={16} />
+            </span>
+
+            <span className="toolbar-icon">
+              <MonitorUp size={16} />
+            </span>
+
+            <span className="toolbar-icon toolbar-end">
+              <PhoneOff size={16} />
+            </span>
           </div>
         </div>
 
@@ -99,6 +122,7 @@ function Hero() {
           <div className="floating-icon">
             <LinkIcon size={19} />
           </div>
+
           <div>
             <strong>One click to connect</strong>
             <p>Meet from anywhere</p>
